@@ -1,0 +1,29 @@
+# Local data
+data/
+*.dat
+*.dat.gz
+*.dta
+*.csv.gz
+*.rds
+*.RData
+*.Rhistory
+
+# R temporary files
+.Rproj.user/
+*.Rproj
+
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# System files
+.DS_Store
+Thumbs.db
