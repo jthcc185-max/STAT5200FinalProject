@@ -26,9 +26,15 @@ output/
   report_secondary_results.csv
   report_year_sensitivity.csv
   report_window_sensitivity.csv
-```
 
+
+report/
+  main.tex
+  references.bib
+  STAT5200 Final Project Tianhao JIN.pdf
+```
 The CSV files contain aggregate regression results only. They do not contain person-level or household-level microdata.
+
 
 ## Data access and privacy
 
