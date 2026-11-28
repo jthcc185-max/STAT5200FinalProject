@@ -1,9 +1,9 @@
 \documentclass{article}
 \usepackage{graphicx} % Required for inserting images
 
-\title{Final Project}
+\title{Final Project: Children's Schooling and Parental Employment in Botswana}
 \author{Tianhao JIN}
-\date{November 2026}
+\date{November 30 2026}
 
 \usepackage{natbib}
 \usepackage{caption}
@@ -12,6 +12,10 @@
 
 
 \maketitle
+\begin{center}
+Replication code and documentation:\\
+\url{https://github.com/jthcc185-max/STAT5200FinalProject}
+\end{center}
 
 \section{Introduction}
 
@@ -47,22 +51,22 @@ and co-residing with an adult child, rather than to all parents in Botswana.
 \vspace{3cm}
 \section{Data Description}
 
-I use the 2001 and 2011 Botswana Population and Housing Census samples from IPUMS International \citep{IPUMS2026}. Each extract is a 10 percent random sample of the population in the corresponding census year \citep{Ludwig2021}. The combined extract contains 370,428 person records, including 168,676 records from 2001 and 201,752 records from 2011. The two census cross-sections are pooled for the main analysis. Individuals cannot be linked across census years, so the data are not a panel.
+I use the 2001 and 2011 Botswana Population and Housing Census samples from IPUMS International \citep{IPUMS2025}. Each extract is a 10 percent random sample of the population in the corresponding census year \citep{Ludwig2021}. The combined extract contains 370,428 person records, including 168,676 records from 2001 and 201,752 records from 2011. The two census cross-sections are pooled for the main analysis. Individuals cannot be linked across census years, so the data are not a panel.
 
 \vspace{0.5cm}
 \noindent The sample restrictions follow the child sample used by \citet{Ludwig2021}. The initial sample consists of adult children who are citizens of Botswana, were born in Botswana, are at least 18 years old at the time of the census, and were born in 1975 or later. I also require nonmissing information on children's years of schooling, sex, district of birth, and maternal and paternal survival. These restrictions produce an initial child sample of 89,721 observations. Year of birth is calculated as census year minus age. Following the reform design, children born after 1980 are classified as exposed to the education reform. The main explanatory variable is children's completed years of schooling, measured using YRSCHOOL. Values above 18 are treated as missing.
 
 \vspace{0.5cm}
-\noindent IPUMS pointer variables MOMLOC and POPLOC identify the location of a respondent's mother and father within the same household. I use these variables to attach the employment information of co-resident parents to their adult children. Parents must be alive and present in the household. This linkage is only possible for parents who are alive and co-residing with an adult child \citep{IPUMS2026}. Among the 89,721 children in the initial sample, 29,226 live with at least one parent and 10,082 live with both parents. These counts are my calculations from the census extracts.
+\noindent IPUMS pointer variables MOMLOC and POPLOC identify the location of a respondent's mother and father within the same household. I use these variables to attach the employment information of co-resident parents to their adult children. Parents must be alive and present in the household. This linkage is only possible for parents who are alive and co-residing with an adult child \citep{IPUMS2025}. Among the 89,721 children in the initial sample, 29,226 live with at least one parent and 10,082 live with both parents. These counts are my calculations from the census extracts.
 
 \vspace{0.5cm}
 \noindent The parental analysis is conducted separately for mothers and fathers. Its unit of observation is an adult child-parent link rather than necessarily a unique parent. A parent can therefore appear more than once if the parent is linked to multiple adult children in the sample. The main employment analysis contains 26,702 mother observations in 17,311 households and 12,585 father observations in 8,242 households with valid employment outcomes. Standard errors in the main results are clustered at the household level to allow for dependence among observations from the same household.
 
 \vspace{0.5cm}
-\noindent The main outcome is an indicator equal to one if the parent is employed and zero otherwise, based on the three-category EMPSTAT variable. The two secondary outcomes are indicators for unemployment and inactivity. The three categories are mutually exclusive and exhaustive among parents with valid employment status \citep{IPUMS2026}. Therefore, for each parent, the employment, unemployment, and inactivity indicators sum to one. The unemployment indicator is calculated among all parents with valid employment status, including inactive parents. It should not be interpreted as the conventional unemployment rate, whose denominator is restricted to labor force participants.
+\noindent The main outcome is an indicator equal to one if the parent is employed and zero otherwise, based on the three-category EMPSTAT variable. The two secondary outcomes are indicators for unemployment and inactivity. The three categories are mutually exclusive and exhaustive among parents with valid employment status \citep{IPUMS2025}. Therefore, for each parent, the employment, unemployment, and inactivity indicators sum to one. The unemployment indicator is calculated among all parents with valid employment status, including inactive parents. It should not be interpreted as the conventional unemployment rate, whose denominator is restricted to labor force participants.
 
 \vspace{0.5cm}
-\noindent An important measurement issue is that the employment reference period differs across the two censuses. The 2001 question concerns employment during the previous week, whereas the 2011 question concerns employment during the previous year \citep{IPUMS2026}. I address this issue by reporting separate census-year sensitivity analyses in addition to the pooled results. The parental analysis also includes information on parents' own age and education where available, but these variables are not included in the main reform specifications used in this project.
+\noindent An important measurement issue is that the employment reference period differs across the two censuses. The 2001 question concerns employment during the previous week, whereas the 2011 question concerns employment during the previous year \citep{IPUMS2025}. I address this issue by reporting separate census-year sensitivity analyses in addition to the pooled results. The parental analysis also includes information on parents' own age and education where available, but these variables are not included in the main reform specifications used in this project.
 
 \vspace{0.5cm}
 \noindent Table 1 reports descriptive statistics for children in the initial sample by census year and reform exposure. Overall, children in this sample have an average of 9.804 years of schooling, with a standard deviation of 3.502 years, and 62.82 percent have completed at least 10 years of schooling. These descriptive comparisons do not by themselves identify the effect of the reform because the groups also differ in age and census year.
@@ -85,7 +89,7 @@ Year & Reform & N & Mean & SD & $\geq 10$ years \\
 \normalsize
 \begin{minipage}{\textwidth}
 \vspace{3pt}
-\footnotesize{Notes: Calculations from the 2001 and 2011 Botswana census extracts obtained from IPUMS International \citep{IPUMS2026}. Reform exposure equals one for children born after 1980. Mean denotes mean years of schooling and SD denotes its standard deviation.}
+\footnotesize{Notes: Calculations from the 2001 and 2011 Botswana census extracts obtained from IPUMS International \citep{IPUMS2025}. Reform exposure equals one for children born after 1980. Mean denotes mean years of schooling and SD denotes its standard deviation.}
 \end{minipage}
 \end{table}
 
@@ -118,7 +122,7 @@ Inactive & 50.71\% & 33.02\% \\
 
 
 \vspace{0.5cm}
-\noindent The analysis is restricted to co-resident parents because MOMLOC and POPLOC only link parents who appear in the same household as their adult children \citep{IPUMS2026}. Consequently, the estimation samples may differ systematically from the full population of parents. Co-residence can be related to parental health, economic resources, migration, and children's schooling. This sample-selection issue is important when interpreting both the descriptive statistics and the regression estimates.
+\noindent The analysis is restricted to co-resident parents because MOMLOC and POPLOC only link parents who appear in the same household as their adult children \citep{IPUMS2025}. Consequently, the estimation samples may differ systematically from the full population of parents. Co-residence can be related to parental health, economic resources, migration, and children's schooling. This sample-selection issue is important when interpreting both the descriptive statistics and the regression estimates.
 
 
 
@@ -230,7 +234,7 @@ Co-resident fathers & 0.454 & 0.119 & [0.220, 0.688] & 14.50 & 12,585 \\
 \end{tabular}
 
 \vspace{3pt}
-\footnotesize{Notes: The dependent variable is children's completed years of schooling. All models include children's single-year age indicators, a linear birth-year trend, census-year indicators, district-of-birth indicators, child sex, and interactions of sex with these covariates. The first two columns use heteroskedasticity-robust HC1 standard errors. The F-statistics for the parent samples reported in the main text are calculated using household-clustered standard errors.}
+\footnotesize{Notes: The dependent variable is children's completed years of schooling. All models include children's single-year age indicators, a linear birth-year trend, census-year indicators, district-of-birth indicators, child sex, and interactions of sex with these covariates. The robust SE, 95\% CI, and F-statistic columns are based on heteroskedasticity-robust HC1 standard errors. The F-statistics for the parent samples reported in the main text are calculated using household-clustered standard errors.}
 \end{minipage}
 
 \vspace{0.5cm}
@@ -336,15 +340,47 @@ Father & $\pm 5$ years & 0.736 (0.206) & 0.184 (2.025) & $-1.028$ (11.409) & 1.7
 
 \subsection{Summary of the empirical findings}
 
-The empirical results distinguish a robust cross-sectional association from a precisely identified causal effect. Children's schooling is positively associated with employment among co-resident mothers and fathers, and this pattern is similar in narrower cohort windows. However, the full-sample ITT and 2SLS estimates do not provide statistically clear evidence at the 5 percent level of causal effects on employment. The secondary outcomes likewise provide no clear evidence at that level for effects on unemployment or inactivity.
+The empirical results show a clear difference between the cross-sectional associations and the reform-based estimates. Children's schooling is positively associated with employment among co-resident mothers and fathers, and this pattern is similar in narrower cohort windows. However, the full-sample ITT and 2SLS estimates do not provide statistically clear evidence at the 5 percent level of causal effects on employment. The secondary outcomes likewise provide no clear evidence at that level for effects on unemployment or inactivity.
 
 \vspace{0.5cm}
 \noindent These findings do not demonstrate that children's education has no effect on parental labor-market behavior. Several estimates are imprecise, the restricted-sample instruments are weak, and the co-resident samples are selected. The appropriate conclusion is therefore that the positive OLS associations are clear, whereas the reform-based analysis does not yield sufficiently precise evidence to establish a causal employment effect.
 
-\noindent The replication code and documentation are available at \url{https://github.com/jthcc185-max/STAT5200FinalProject}.
 
 
 
+
+\newpage
+\section{Conclusions and Limitations}
+
+\subsection{Conclusions}
+
+This project examined the relationship between adult children's schooling and the employment of their surviving, co-resident parents in Botswana. Using the 2001 and 2011 population censuses and birth-cohort exposure to the 1996 education reform, I estimated OLS, first-stage, intention-to-treat, and two-stage least squares models separately for mothers and fathers.
+
+\vspace{0.5cm}
+\noindent The OLS results show a clear positive conditional association. An additional year of children's schooling is associated with a 1.65 percentage point higher employment probability for co-resident mothers and a 0.85 percentage point higher employment probability for co-resident fathers. The positive OLS estimates remain similar in the narrower birth-cohort windows. However, these estimates describe associations rather than causal effects, because children's schooling may be related to other family characteristics that also affect parental employment.
+
+\vspace{0.5cm}
+\noindent The reform-based estimates do not provide statistically clear evidence of a causal effect on parental employment at the 5 percent level. Although reform exposure predicts additional schooling in the pooled samples, the ITT estimates are $-1.96$ percentage points for mothers and $2.92$ percentage points for fathers, and neither is statistically significant at that level. The corresponding 2SLS estimates are $-4.45$ and $6.43$ percentage points per year of schooling, respectively, but both confidence intervals include zero. Their different signs therefore should not be interpreted as evidence of established opposite causal effects for mothers and fathers.
+
+\vspace{0.5cm}
+\noindent The secondary outcomes lead to a similar conclusion. Neither the ITT nor the 2SLS estimates provide statistically clear evidence at the 5 percent level for effects on unemployment or labor-market inactivity. Overall, the analysis separates a robust cross-sectional association from an uncertain reform-based causal estimate. The findings do not demonstrate that children's schooling has no causal effect; rather, the available estimates are not precise enough to establish either the size or the direction of such an effect.
+
+\vspace{0.5cm}
+\subsection{Limitations and Directions for Future Research}
+
+The first limitation concerns sample selection. The analysis includes only surviving parents who live with an adult child in the analysis sample. Co-residence may itself be related to children's education, parental health, and household economic circumstances. Consequently, the results may not generalize to parents who live elsewhere or to Botswana parents overall. In addition, the observational unit is an adult child-parent link, so the same parent may enter through more than one adult child. Household clustering accounts for within-household dependence, but it does not eliminate this sample-selection issue. Because the main analysis is unweighted, the estimates also should not be interpreted as design-weighted national averages.
+
+\vspace{0.5cm}
+\noindent The second limitation concerns causal identification. The pooled first-stage results support the relevance of reform exposure as an instrument, but relevance alone is insufficient. A causal 2SLS interpretation also requires independence, the exclusion restriction, and monotonicity. These assumptions cannot be verified directly from the census data, and other changes across birth cohorts could potentially confound the reform-based estimates. Moreover, even under all of these assumptions, 2SLS identifies a local average response for families whose children's schooling changes because of reform exposure, not a universal average effect for all families.
+
+\vspace{0.5cm}
+\noindent Statistical precision is a further limitation. The first stages are very weak in the separate census-year samples and the narrow birth-cohort windows. The resulting 2SLS estimates are unstable and have very wide confidence intervals, so their magnitudes and signs are not substantively informative. These sensitivity results are useful for diagnosing the limits of the empirical design, but they cannot provide reliable causal estimates.
+
+\vspace{0.5cm}
+\noindent Finally, the available outcomes and data structure restrict the questions that this project can answer. The two censuses are repeated cross-sections rather than a panel following the same families. The employment reference period also differs between censuses, which limits direct comparability. The analysis uses binary employment indicators and does not observe wages, hours, occupation, or job quality. The unemployment indicator is defined among all parents with valid employment status, rather than only among labor-force participants, and therefore is not the conventional unemployment rate. The data also lack direct measures of financial transfers, caregiving, or other household responses, so the analysis cannot test the mechanisms through which children's schooling might affect parents.
+
+\vspace{0.5cm}
+\noindent Future research would benefit from less selected parent samples, consistent labor-market measures over time, and direct information on financial and time transfers between generations. Stronger plausibly exogenous variation in schooling would also be needed to obtain more precise causal estimates. Until such evidence is available, the strongest supported conclusion is that children's schooling is positively associated with employment among co-resident parents, while the causal effect remains uncertain.
 
 
 \bibliographystyle{plainnat}
