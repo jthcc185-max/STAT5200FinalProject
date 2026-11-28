@@ -1,0 +1,352 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+
+\title{Final Project}
+\author{Tianhao JIN}
+\date{November 2026}
+
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+
+
+\maketitle
+
+\section{Introduction}
+
+Education may generate benefits not only for students themselves, but also for other members of their families. One possible channel is upward intergenerational support from adult children to their parents. More educated children may have greater economic resources and may therefore be better able to support their parents. This
+support could reduce parents' need to remain employed. However, the direction of the relationship is not clear in advance. Parents may also continue working because of household economic needs, educational expenses, or other family responsibilities. This project therefore examines whether children's education affects parental employment in Botswana.
+
+\vspace{0.5cm}
+\noindent Existing research provides evidence that resources and support can move from adult children to parents, but the consequences for parental behavior remain less well understood. \citet{Cameron2008} study co-residence and financial transfers from children in relation to elderly parents' labor supply in Indonesia.
+They find little evidence that support from children substitutes for parents' need to work. More directly related to this project, \citet{Ludwig2021} use Botswana's 1996 secondary education reform to study the effects of children's schooling on parental health. They find little evidence of effects on parental survival or
+disability. Their secondary analysis also reports estimates for maternal labor force participation, but it does not separately examine employment, unemployment, and inactivity, and it does not provide corresponding father-specific results.
+
+\vspace{0.5cm}
+\noindent Relative to \citet{Ludwig2021}, this project contributes by making parental employment, rather than parental health, the central outcome; separating employment from unemployment and inactivity; and estimating separate models for co-resident mothers and fathers. This decomposition allows the analysis to distinguish
+employment from changes in unemployment and labor force exit, while the father-specific estimates extend the analysis beyond maternal labor force participation. The contribution is therefore a more detailed examination of parental labor-market outcomes within the same reform design, rather than a new data set or a new source of identifying variation. More broadly, the project connects education economics with labor and household economics
+by asking whether the benefits of children's schooling extend to parents' labor-market behavior.
+
+\vspace{0.5cm}
+\noindent The analysis uses the 2001 and 2011 Botswana census samples and the education reform design developed in previous research. The 1996 reform moved grade 10 from senior secondary school to junior secondary school, and children born after 1980 are classified as exposed to the reform. I link adult children to their co-resident
+mothers and fathers and estimate OLS, intention-to-treat, and two-stage least squares models separately for each parent type. The main outcome is whether the parent is employed. Unemployment and inactivity are examined as secondary outcomes. The two-stage least squares estimates use reform exposure as an instrument for children's years of schooling, whereas the intention-to-treat estimates directly compare parental outcomes across reform
+cohorts.
+
+\vspace{0.5cm}
+\noindent The results show a clear difference between the cross-sectional associations and the reform-based estimates. In the full child sample, reform exposure is associated with approximately 0.414 additional years of schooling. In the OLS models, each additional year of children's schooling is associated with a 1.65 percentage point higher employment probability for co-resident mothers and
+a 0.85 percentage point higher employment probability for
+co-resident fathers. These positive associations remain similar in narrower birth-cohort windows. However, neither the intention-to-treat estimates nor the full-sample two-stage least squares estimates are statistically significant at the 5 percent level for either mothers or fathers. The secondary outcomes also provide no clear evidence at the 5 percent level of effects on
+unemployment or inactivity.
+
+\vspace{0.5cm}
+\noindent Overall, children's schooling is positively and robustly associated with parental employment in the cross-sectional models, but the reform-based estimates do not provide statistically clear evidence of causal employment effects for either mothers or fathers. These findings should not be interpreted as proof that children's education has no effect. Some estimates are imprecise, and the instrument becomes weak in several restricted samples. Moreover, the findings apply specifically to parents who are alive
+and co-residing with an adult child, rather than to all parents in Botswana.
+
+
+\vspace{3cm}
+\section{Data Description}
+
+I use the 2001 and 2011 Botswana Population and Housing Census samples from IPUMS International \citep{IPUMS2026}. Each extract is a 10 percent random sample of the population in the corresponding census year \citep{Ludwig2021}. The combined extract contains 370,428 person records, including 168,676 records from 2001 and 201,752 records from 2011. The two census cross-sections are pooled for the main analysis. Individuals cannot be linked across census years, so the data are not a panel.
+
+\vspace{0.5cm}
+\noindent The sample restrictions follow the child sample used by \citet{Ludwig2021}. The initial sample consists of adult children who are citizens of Botswana, were born in Botswana, are at least 18 years old at the time of the census, and were born in 1975 or later. I also require nonmissing information on children's years of schooling, sex, district of birth, and maternal and paternal survival. These restrictions produce an initial child sample of 89,721 observations. Year of birth is calculated as census year minus age. Following the reform design, children born after 1980 are classified as exposed to the education reform. The main explanatory variable is children's completed years of schooling, measured using YRSCHOOL. Values above 18 are treated as missing.
+
+\vspace{0.5cm}
+\noindent IPUMS pointer variables MOMLOC and POPLOC identify the location of a respondent's mother and father within the same household. I use these variables to attach the employment information of co-resident parents to their adult children. Parents must be alive and present in the household. This linkage is only possible for parents who are alive and co-residing with an adult child \citep{IPUMS2026}. Among the 89,721 children in the initial sample, 29,226 live with at least one parent and 10,082 live with both parents. These counts are my calculations from the census extracts.
+
+\vspace{0.5cm}
+\noindent The parental analysis is conducted separately for mothers and fathers. Its unit of observation is an adult child-parent link rather than necessarily a unique parent. A parent can therefore appear more than once if the parent is linked to multiple adult children in the sample. The main employment analysis contains 26,702 mother observations in 17,311 households and 12,585 father observations in 8,242 households with valid employment outcomes. Standard errors in the main results are clustered at the household level to allow for dependence among observations from the same household.
+
+\vspace{0.5cm}
+\noindent The main outcome is an indicator equal to one if the parent is employed and zero otherwise, based on the three-category EMPSTAT variable. The two secondary outcomes are indicators for unemployment and inactivity. The three categories are mutually exclusive and exhaustive among parents with valid employment status \citep{IPUMS2026}. Therefore, for each parent, the employment, unemployment, and inactivity indicators sum to one. The unemployment indicator is calculated among all parents with valid employment status, including inactive parents. It should not be interpreted as the conventional unemployment rate, whose denominator is restricted to labor force participants.
+
+\vspace{0.5cm}
+\noindent An important measurement issue is that the employment reference period differs across the two censuses. The 2001 question concerns employment during the previous week, whereas the 2011 question concerns employment during the previous year \citep{IPUMS2026}. I address this issue by reporting separate census-year sensitivity analyses in addition to the pooled results. The parental analysis also includes information on parents' own age and education where available, but these variables are not included in the main reform specifications used in this project.
+
+\vspace{0.5cm}
+\noindent Table 1 reports descriptive statistics for children in the initial sample by census year and reform exposure. Overall, children in this sample have an average of 9.804 years of schooling, with a standard deviation of 3.502 years, and 62.82 percent have completed at least 10 years of schooling. These descriptive comparisons do not by themselves identify the effect of the reform because the groups also differ in age and census year.
+
+\begin{table}[htbp]
+\centering
+\caption{Children's schooling by census year and reform exposure}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cccccc}
+\hline
+Year & Reform & N & Mean & SD & $\geq 10$ years \\
+\hline
+2001 & 0 & 18,374 & 8.875 & 3.437 & 41.95\% \\
+2001 & 1 & 10,969 & 9.258 & 3.028 & 65.07\% \\
+2011 & 0 & 15,828 & 9.510 & 3.967 & 45.31\% \\
+2011 & 1 & 44,550 & 10.425 & 3.338 & 77.10\% \\
+\hline
+\end{tabular}
+\normalsize
+\begin{minipage}{\textwidth}
+\vspace{3pt}
+\footnotesize{Notes: Calculations from the 2001 and 2011 Botswana census extracts obtained from IPUMS International \citep{IPUMS2026}. Reform exposure equals one for children born after 1980. Mean denotes mean years of schooling and SD denotes its standard deviation.}
+\end{minipage}
+\end{table}
+
+\vspace{0.5cm}
+\noindent Table 2 summarizes parental employment outcomes. Among mothers with valid employment status, 45.69 percent are employed, 3.60 percent are unemployed, and 50.71 percent are inactive. The corresponding percentages for fathers are 63.44, 3.54, and 33.02 percent. The difference between the number of linked parent records and the number with valid employment status reflects missing employment outcomes. These percentages describe the co-resident parent samples and should not be generalized to all parents in Botswana.
+
+
+\noindent
+\begin{minipage}{\textwidth}
+\centering
+\captionof{table}{Parental labor-market outcomes}
+\begin{tabular}{lcc}
+\hline
+ & Mothers & Fathers \\
+\hline
+Linked parent records & 26,717 & 12,591 \\
+Valid employment status & 26,702 & 12,585 \\
+Missing employment status & 15 & 6 \\
+Employed & 45.69\% & 63.44\% \\
+Unemployed & 3.60\% & 3.54\% \\
+Inactive & 50.71\% & 33.02\% \\
+\hline
+\end{tabular}
+
+\vspace{3pt}
+\footnotesize{Notes: Calculations from the co-resident parent samples. Percentages are calculated among parents with valid employment status. The unemployment category is not the conventional unemployment rate.}
+\end{minipage}
+
+
+
+
+\vspace{0.5cm}
+\noindent The analysis is restricted to co-resident parents because MOMLOC and POPLOC only link parents who appear in the same household as their adult children \citep{IPUMS2026}. Consequently, the estimation samples may differ systematically from the full population of parents. Co-residence can be related to parental health, economic resources, migration, and children's schooling. This sample-selection issue is important when interpreting both the descriptive statistics and the regression estimates.
+
+
+
+\vspace{2cm}
+\section{Models}
+
+I estimate OLS, intention-to-treat, and two-stage least squares models for each parent type. I also report the first-stage regression underlying the instrumental variable estimates. Let $i$ index an adult child, $p$ denote whether the linked parent is a mother or a father, $h$ denote the household, and $t$ denote the census year. The variable $Y_{ipht}$ is the parent's employment indicator, $S_i$ is the child's completed years of schooling, and $Z_i$ is an indicator equal to one if the child was born after 1980 and therefore belongs to a reform-exposed cohort.
+
+\vspace{0.5cm}
+\noindent The vector $X_i$ contains the child's single-year age indicators, a linear term in year of birth, census-year indicators, and district-of-birth indicators. Because the models pool daughters and sons, they also include an indicator for the child's sex and interactions of sex with all of these covariates. These controls follow the specification used by \citet{Ludwig2021}. Mothers and fathers are analyzed in separate samples, and all models are estimated without sample weights.
+
+\vspace{1.5cm}
+\subsection{OLS associations}
+
+I first estimate the following linear probability model by ordinary least squares:
+
+\[
+Y_{ipht} = \alpha_p + \beta_p S_i + X_i'\Gamma_p + \varepsilon_{ipht}.
+\]
+
+\noindent Because the dependent variable is binary, $\beta_p$ measures the difference in the predicted employment probability associated with one additional year of the child's schooling, conditional on the included covariates. Multiplying $\beta_p$ by 100 gives the association in percentage points.
+
+\vspace{0.5cm}
+\noindent This model describes a conditional association and does not by itself identify a causal effect. Children's schooling may be related to unobserved household characteristics, parental characteristics, migration, and the decision to live together. These factors may also affect parental employment.
+
+\vspace{0.5cm}
+\subsection{First stage}
+
+The first-stage model examines whether exposure to the education reform increased children's schooling:
+
+\[
+S_i = \pi_{0p} + \pi_{1p} Z_i + X_i'\Pi_p + u_{ipht}.
+\]
+
+\noindent The coefficient $\pi_{1p}$ measures the difference in completed schooling between reform-exposed and unexposed cohorts after accounting for the included covariates. A nonzero first stage alone is not sufficient for a valid instrumental variable analysis. I therefore also report the robust first-stage F-statistic for the null hypothesis that $\pi_{1p}=0$.
+
+\vspace{0.5cm}
+\noindent I estimate the first stage in the full child sample and in the separate co-resident mother and father samples. The parent-specific first stages are relevant for the corresponding parental employment models because these samples may differ from the full child sample.
+
+\vspace{0.5cm}
+\subsection{Intention-to-treat model}
+
+The intention-to-treat model directly relates parental employment to the child's reform exposure:
+
+\[
+Y_{ipht} = \delta_{0p} + \delta_{1p} Z_i + X_i'\Delta_p + v_{ipht}.
+\]
+
+\noindent The coefficient $\delta_{1p}$ measures the reduced-form difference in parental employment associated with having a child born in a reform-exposed cohort. It does not require the reform to affect every child's schooling. Instead, it captures the overall association between cohort-level reform exposure and the parental outcome, conditional on the controls.
+
+\vspace{0.5cm}
+\noindent The ITT estimate is useful even when the 2SLS estimate is imprecise because it does not divide the reduced-form relationship by the estimated first stage. However, it concerns the reduced-form relationship between reform exposure and parental employment rather than the effect of one additional year of schooling. Its causal interpretation also requires reform exposure to be unrelated to unobserved determinants of parental employment after conditioning on the controls.
+
+\vspace{0.5cm}
+\subsection{Two-stage least squares}
+
+Finally, I estimate an instrumental variable model in which reform exposure $Z_i$ is used as an instrument for children's schooling $S_i$. The structural equation is
+
+\[
+Y_{ipht} = a_p + b_p S_i + X_i'A_p + e_{ipht}.
+\]
+
+\vspace{0.5cm}
+\noindent The first stage predicts schooling using reform exposure and the same covariates. The second stage then relates parental employment to the variation in schooling predicted by the instrument. Estimation is conducted directly using two-stage least squares rather than by manually substituting predicted schooling into an ordinary OLS regression.
+
+\vspace{0.5cm}
+\noindent A causal interpretation of $b_p$ requires several assumptions. First, reform exposure must be sufficiently related to children's schooling after conditioning on the controls. Second, conditional on those controls, reform exposure must be independent of unobserved determinants of parental employment. Third, reform exposure must affect parental employment only through children's schooling. This exclusion restriction could be violated if the reform changed parental outcomes through another channel. Fourth, the local average treatment effect interpretation requires monotonicity, meaning that no child's schooling responds to reform exposure in the opposite direction. Under these assumptions, $b_p$ identifies a local average treatment effect for children whose schooling is changed by the reform, rather than a universal average effect for all children \citep{Angrist1996}.
+
+\vspace{0.5cm}
+\noindent The same specifications are estimated with unemployment and inactivity as secondary outcomes. Because employment, unemployment, and inactivity are mutually exclusive and sum to one, the three ITT coefficients sum to zero within each parent sample. The three 2SLS coefficients also sum to zero when the models use the same sample, instrument, and controls. These identities are accounting checks and do not constitute evidence for or against a causal effect.
+
+\vspace{0.5cm}
+\subsection{Inference and sensitivity analyses}
+
+For the main results, standard errors are heteroskedasticity-robust and clustered at the household level. Household clustering allows observations to be dependent when the same household contributes multiple child-parent links. Confidence intervals are reported at the 95 percent level, and statistical significance is assessed primarily at the 5 percent level.
+
+\vspace{0.5cm}
+\noindent I also examine sensitivity to separate census-year samples and to narrower birth-cohort windows of three and five years around the reform cutoff. The census-year analysis addresses the different employment reference periods in 2001 and 2011. The cohort-window analysis examines whether the results depend on comparisons between cohorts born far from the cutoff.
+
+\vspace{0.5cm}
+\noindent Within a single census year, birth year and age are mechanically related. The census-year specifications therefore use a quadratic function of age rather than single-year age indicators and a separate linear birth-year trend. The cohort-window specifications retain a linear birth-cohort trend and census-year indicators but omit single-year age indicators to avoid collinearity. These are sensitivity specifications rather than replacements for the main model. When the first stage is weak in a restricted sample, the corresponding 2SLS coefficient is not given a substantive interpretation.
+
+
+
+
+\newpage
+\section{Fitted Models and Results}
+
+\subsection{First-stage estimates}
+
+Table 3 reports the relationship between reform exposure and children's completed years of schooling. In the full child sample, children born after 1980 have approximately 0.414 additional years of schooling after conditioning on the covariates. The corresponding estimates are 0.440 years in the co-resident mother sample and 0.454 years in the co-resident father sample.
+
+\vspace{0.5cm}
+\noindent The parent-specific first-stage F-statistics, calculated using household-clustered standard errors, are 30.15 for mothers and 15.55 for fathers. These results indicate that reform exposure predicts children's schooling in the full-sample parental analyses. They do not, however, guarantee that the remaining instrumental variable assumptions hold.
+
+\noindent
+\begin{minipage}{\textwidth}
+\centering
+\captionof{table}{First-stage estimates of children's schooling}
+\small
+\begin{tabular}{lccccc}
+\hline
+Sample & Coefficient & Robust SE & 95\% CI & F & N \\
+\hline
+All adult children & 0.414 & 0.051 & [0.314, 0.514] & 65.62 & 89,721 \\
+Co-resident mothers & 0.440 & 0.082 & [0.280, 0.600] & 29.10 & 26,702 \\
+Co-resident fathers & 0.454 & 0.119 & [0.220, 0.688] & 14.50 & 12,585 \\
+\hline
+\end{tabular}
+
+\vspace{3pt}
+\footnotesize{Notes: The dependent variable is children's completed years of schooling. All models include children's single-year age indicators, a linear birth-year trend, census-year indicators, district-of-birth indicators, child sex, and interactions of sex with these covariates. The first two columns use heteroskedasticity-robust HC1 standard errors. The F-statistics for the parent samples reported in the main text are calculated using household-clustered standard errors.}
+\end{minipage}
+
+\vspace{0.5cm}
+\subsection{Main employment results}
+
+Table 4 presents the main parental employment estimates. The OLS estimates indicate positive cross-sectional associations. Each additional year of children's schooling is associated with a 1.653 percentage point higher employment probability for co-resident mothers and a 0.851 percentage point higher employment probability for co-resident fathers. Both associations are statistically significant at the 1 percent level with household-clustered standard errors.
+
+\vspace{0.5cm}
+\noindent These OLS estimates should not be interpreted as causal effects. Children's schooling may be related to unobserved household resources, parental characteristics, migration, and selection into co-residence. The main specifications also do not control for parents' own age or education.
+
+\vspace{0.5cm}
+\noindent The reform-based estimates do not provide the same clear pattern. The ITT estimate for mothers is $-1.959$ percentage points, with a 95 percent confidence interval of $[-4.439, 0.520]$. For fathers, the ITT estimate is 2.921 percentage points, with a 95 percent confidence interval of $[-0.497, 6.339]$. The paternal ITT estimate is significant at the 10 percent level but not at the 5 percent level.
+
+\vspace{0.5cm}
+\noindent The full-sample 2SLS estimates are $-4.452$ percentage points per additional year of schooling for mothers and 6.433 percentage points for fathers. Neither estimate is statistically significant at the 5 percent level, and both confidence intervals include zero. Consequently, the estimates do not establish either a negative causal effect for mothers or a positive causal effect for fathers. Their opposite signs should not be interpreted as evidence of confirmed opposing effects.
+
+\noindent
+\begin{minipage}{\textwidth}
+\centering
+\captionof{table}{Children's schooling and parental employment}
+\small
+\begin{tabular}{llccccc}
+\hline
+Parent & Model & Coefficient & SE & 95\% CI & p-value & N \\
+\hline
+Mother & OLS & 1.653 & 0.113 & [1.433, 1.874] & $<0.001$ & 26,702 \\
+Mother & ITT & $-1.959$ & 1.265 & [$-4.439$, 0.520] & 0.121 & 26,702 \\
+Mother & 2SLS & $-4.452$ & 3.091 & [$-10.511$, 1.608] & 0.150 & 26,702 \\
+Father & OLS & 0.851 & 0.166 & [0.525, 1.177] & $<0.001$ & 12,585 \\
+Father & ITT & 2.921 & 1.744 & [$-0.497$, 6.339] & 0.094 & 12,585 \\
+Father & 2SLS & 6.433 & 4.056 & [$-1.516$, 14.382] & 0.113 & 12,585 \\
+\hline
+\end{tabular}
+
+\vspace{3pt}
+\footnotesize{Notes: The dependent variable is an indicator for parental employment. OLS and 2SLS coefficients describe years of children's schooling, while ITT coefficients describe reform exposure. All coefficients, standard errors, and confidence intervals are expressed in percentage points. Standard errors are heteroskedasticity-robust and clustered by household. The mother sample contains 17,311 households and the father sample contains 8,242 households.}
+\end{minipage}
+
+\subsection{Secondary labor-market outcomes}
+
+Table 5 reports the secondary outcomes. None of the ITT or 2SLS estimates for unemployment or inactivity is statistically significant at the 5 percent level. The maternal inactivity ITT estimate is 2.110 percentage points with a p-value of 0.094, but this is only marginal evidence at the 10 percent level.
+
+\vspace{0.5cm}
+\noindent The unemployment indicator uses all parents with valid employment status as its denominator, including inactive parents. It therefore measures the share of the full parental sample that is unemployed rather than the conventional unemployment rate among labor force participants.
+
+\vspace{0.5cm}
+\noindent The three employment-status indicators sum to one for each parent. Accordingly, within each parent sample, the employment, unemployment, and inactivity ITT coefficients sum to zero. The three 2SLS coefficients also sum to zero because the models use the same observations, instrument, and controls. These identities are accounting consistency checks, not evidence of a causal mechanism.
+
+\noindent
+\begin{minipage}{\textwidth}
+\centering
+\captionof{table}{Secondary parental labor-market outcomes}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccc}
+\hline
+Parent & Outcome & ITT & ITT p-value & 2SLS & 2SLS p-value & N \\
+\hline
+Mother & Unemployed & $-0.151$ (0.566) & 0.790 & $-0.343$ (1.287) & 0.790 & 26,702 \\
+Mother & Inactive & 2.110 (1.259) & 0.094 & 4.794 (3.096) & 0.121 & 26,702 \\
+Father & Unemployed & $-1.155$ (0.777) & 0.137 & $-2.543$ (1.814) & 0.161 & 12,585 \\
+Father & Inactive & $-1.766$ (1.677) & 0.292 & $-3.890$ (3.755) & 0.300 & 12,585 \\
+\hline
+\end{tabular}
+
+\vspace{3pt}
+\footnotesize{Notes: Entries are coefficients with household-clustered standard errors in parentheses. All estimates are expressed in percentage points. ITT estimates describe reform exposure, whereas 2SLS estimates describe an additional year of children's schooling. Unemployment and inactivity are indicators defined among all parents with valid employment status.}
+\end{minipage}
+
+\subsection{Sensitivity analyses}
+
+The positive OLS associations remain similar in the narrower birth-cohort windows. For mothers, the estimated associations are 1.921 percentage points in the three-year window and 1.659 percentage points in the five-year window. For fathers, the corresponding estimates are 0.893 and 0.736 percentage points. All four estimates are statistically significant at conventional levels. This stability applies to the cross-sectional associations and does not establish causality.
+
+\vspace{0.5cm}
+\noindent The ITT estimates remain statistically insignificant at the 5 percent level in both cohort windows. Maternal ITT estimates are $-2.553$ percentage points in the three-year window and $-2.305$ percentage points in the five-year window. Paternal ITT estimates are 2.679 and 0.184 percentage points, respectively. Thus, the main conclusion of no statistically clear reduced-form evidence at the 5 percent level is not overturned by restricting the sample to cohorts closer to the reform cutoff.
+
+\vspace{0.5cm}
+\noindent The first stage becomes weak in the restricted samples. Across the three- and five-year windows, the first-stage F-statistics range from 0.036 to 1.744. The corresponding 2SLS coefficients are therefore highly imprecise and sometimes change sign. I report these results for transparency but do not assign substantive meaning to their magnitudes or signs.
+
+\vspace{0.5cm}
+\noindent The census-year analysis also illustrates the limits of the restricted-sample IV estimates. The first-stage F-statistics are below 1.1 in all four parent-year samples. The resulting 2SLS estimates are consequently uninformative about the magnitude of causal effects. OLS associations remain positive in both census years. The maternal ITT estimates are $-3.252$ percentage points in 2001 and $-2.471$ percentage points in 2011. The paternal ITT estimates are $-1.937$ percentage points in 2001 and 4.869 percentage points in 2011. None of these four ITT estimates is statistically significant at the 5 percent level. These estimates should also be interpreted cautiously because the census-year models use a quadratic age control and because employment is measured over different reference periods in the two censuses.
+
+\noindent
+\begin{minipage}{\textwidth}
+\centering
+\captionof{table}{Sensitivity to birth-cohort windows}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\hline
+Parent & Window & OLS & ITT & 2SLS & First-stage F & N \\
+\hline
+Mother & $\pm 3$ years & 1.921 (0.154) & $-2.553$ (1.833) & $-113.287$ (609.808) & 0.036 & 11,844 \\
+Father & $\pm 3$ years & 0.893 (0.239) & 2.679 (2.629) & 25.280 (45.203) & 0.405 & 5,712 \\
+Mother & $\pm 5$ years & 1.659 (0.135) & $-2.305$ (1.405) & 20.332 (19.893) & 1.431 & 16,130 \\
+Father & $\pm 5$ years & 0.736 (0.206) & 0.184 (2.025) & $-1.028$ (11.409) & 1.744 & 7,600 \\
+\hline
+\end{tabular}
+
+\vspace{3pt}
+\footnotesize{Notes: Entries are coefficients with household-clustered standard errors in parentheses, expressed in percentage points. The window models include a linear birth-cohort trend, census-year indicators, district-of-birth indicators, child sex, and interactions of sex with these covariates, but omit single-year age indicators to avoid collinearity. The 2SLS estimates are shown for completeness but should not be interpreted substantively because all first-stage F-statistics are far below 10.}
+\end{minipage}
+
+\subsection{Summary of the empirical findings}
+
+The empirical results distinguish a robust cross-sectional association from a precisely identified causal effect. Children's schooling is positively associated with employment among co-resident mothers and fathers, and this pattern is similar in narrower cohort windows. However, the full-sample ITT and 2SLS estimates do not provide statistically clear evidence at the 5 percent level of causal effects on employment. The secondary outcomes likewise provide no clear evidence at that level for effects on unemployment or inactivity.
+
+\vspace{0.5cm}
+\noindent These findings do not demonstrate that children's education has no effect on parental labor-market behavior. Several estimates are imprecise, the restricted-sample instruments are weak, and the co-resident samples are selected. The appropriate conclusion is therefore that the positive OLS associations are clear, whereas the reform-based analysis does not yield sufficiently precise evidence to establish a causal employment effect.
+
+\noindent The replication code and documentation are available at \url{https://github.com/jthcc185-max/STAT5200FinalProject}.
+
+
+
+
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
