@@ -1,6 +1,6 @@
 # STAT 5200 Final Project
 
-## Children's Schooling and Parental Employment in Botswana
+## Intergenerational Spillovers of Education Reform: A 2SLS Analysis of Botswana Census Microdata
 
 This repository contains the R code and aggregate results for my STAT 5200 final project. The project examines the relationship between adult children's schooling and the employment of their surviving, co-resident parents in Botswana.
 
